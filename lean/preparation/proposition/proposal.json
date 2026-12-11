@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "- $G_0$ consists of a single vertex labeled $0$.",
+      "id": "initial-tree",
+      "lean_fragment": "noncomputable def caldwellGraph : ℕ → CaldwellPathTree\n  | 0 => .node 0 []\n  | n + 1 => caldwellGrow n (caldwellGraph n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $p_n(x,r)$ be the number of directed paths of length $r$ from $x$ to vertices labeled $n$ in $G_n$.",
+      "id": "paths-from-one-vertex",
+      "lean_fragment": "noncomputable def caldwellPaths : CaldwellPathTree → ℕ → ℕ → ℕ\n  | .node a _, 0, k => if a = k then 1 else 0\n  | .node _ cs, r + 1, k => (cs.map (fun c => caldwellPaths c r k)).sum\ntermination_by structural _ r _ => r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Given $G_n$, for each vertex $x$ in this old graph and each $r\\in\\{0,\\ldots,n\\}$ let $p_n(x,r)$ be the number of directed paths of length $r$ from $x$ to vertices labeled $n$ in $G_n$. Form $G_{n+1}$ by retaining all old vertices and edges and adjoining\n  $$\n  p_n(x,r)\\frac{2}{2^r}\n  $$\n  distinct new vertices labeled $n+1$, each with a directed edge from $x$, for each such pair $x,r$. All these counts are computed in $G_n$ before any new vertices are adjoined. Repeated isomorphic child subtrees represent distinct vertices.",
+      "id": "simultaneous-growth",
+      "lean_fragment": "noncomputable def caldwellGrow (n : ℕ) (t : CaldwellPathTree) : CaldwellPathTree :=\n  CaldwellPathTree.rec (motive_1 := fun _ => CaldwellPathTree) (motive_2 := fun _ => List CaldwellPathTree)\n    (fun a cs gs => .node a (gs ++\n      List.replicate (∑ r ∈ Finset.range (n + 1), caldwellPaths (.node a cs) r n * 2 / 2 ^ r)\n        (.node (n + 1) []))) [] (fun _ _ g gs => g :: gs) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider the super Catalan action graph sequence defined below. For natural numbers $\\ell,v,n$, let $K_{\\ell,v,n}$ count the directed paths of length $\\ell$ in $G_n$ that start at any vertex labeled $v$ and end at any vertex labeled $n$.",
+      "id": "table-entries",
+      "lean_fragment": "noncomputable def caldwellPathsFrom (t : CaldwellPathTree) (r v k : ℕ) : ℕ :=\n  CaldwellPathTree.rec (motive_1 := fun _ => ℕ) (motive_2 := fun _ => List ℕ)\n    (fun a cs ps => (if a = v then caldwellPaths (.node a cs) r k else 0) + ps.sum)\n    [] (fun _ _ p ps => p :: ps) t\n\nnoncomputable def caldwellK (r v n : ℕ) := caldwellPathsFrom (caldwellGraph n) r v n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the following identity for every $n,\\ell,v\\in\\mathbb{N}$ with $\\ell\\ge 1$ and $\\ell+v\\le n+1$:\n$$\nK_{\\ell,v,n+1}=\\sum_{i=0}^{n+1-\\ell-v}\\frac{2}{2^i}K_{\\ell-1+i,v,n}.\n$$\nIn positive-length rows with $\\ell+v>n+1$, the path count is zero and the corresponding sum has no terms. The conjecture concerns the positive-length recurrence, including the stage $n=0$.",
+      "id": "positive-length-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n r v : ℕ, 0 < r → r + v ≤ n + 1 →\n    (caldwellK r v (n + 1) : ℚ) =\n      ∑ i ∈ Finset.range (n + 1 - r - v + 1),\n        (2 / 2 ^ i : ℚ) * (caldwellK (r - 1 + i) v n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1e77a80536bb4dd27c500bf91c94582c5ed248e",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the fixed tree construction and the full recurrence for feasible positive path lengths at every stage, including the initial growth step. The starting label stays fixed throughout each weighted sum.",
+      "credit": "Drew Caldwell, Ali Cochran, Nathan Glisson, Bryce Jennings, Katy McDicken, Luke Proctor, Sarah Klanderman and Amelia Tebbe posed the conjecture. The research dossier credits Shivam Patel with a discussion of the recurrence and integrality. Direct verification of the discussion is pending.",
+      "motivation": "The conjecture would compute each positive-length entry of the next super Catalan action graph table from the preceding table while retaining the starting label.",
+      "statement": "Consider the super Catalan action graph sequence defined below. For natural numbers $\\ell,v,n$, let $K_{\\ell,v,n}$ count the directed paths of length $\\ell$ in $G_n$ that start at any vertex labeled $v$ and end at any vertex labeled $n$.\n\nProve or disprove the following identity for every $n,\\ell,v\\in\\mathbb{N}$ with $\\ell\\ge 1$ and $\\ell+v\\le n+1$:\n$$\nK_{\\ell,v,n+1}=\\sum_{i=0}^{n+1-\\ell-v}\\frac{2}{2^i}K_{\\ell-1+i,v,n}.\n$$\nIn positive-length rows with $\\ell+v>n+1$, the path count is zero and the corresponding sum has no terms. The conjecture concerns the positive-length recurrence, including the stage $n=0$.",
+      "title": "Caldwell and coauthors’ conjecture on the per-label action graph path recurrence"
+    },
+    "zh": {
+      "contribution": "形式陈述固定了树的增长规则，并刻画每个阶段所有可行的正长度路径递推，涵盖初始增长步。加权求和的各项始终使用同一个起点标签。",
+      "credit": "这一猜想由德鲁·考德威尔及其七位合作者提出。研究档案将关于递推与整数性的讨论归功于希瓦姆·帕特尔，讨论原文有待直接核实。",
+      "motivation": "该猜想试图利用前一阶段的路径表，逐项计算下一阶段超卡特兰作用图的正长度路径数，并保留起点标签。",
+      "statement": "考虑下文定义的超卡特兰作用图序列。对自然数 $\\ell,v,n$，令 $K_{\\ell,v,n}$ 为 $G_n$ 中从任意标签为 $v$ 的顶点出发，到任意标签为 $n$ 的顶点结束，长度恰为 $\\ell$ 的有向路径数。\n\n证明或否证下述恒等式对所有满足 $\\ell\\ge 1$ 及 $\\ell+v\\le n+1$ 的 $n,\\ell,v\\in\\mathbb{N}$ 成立：\n$$\nK_{\\ell,v,n+1}=\\sum_{i=0}^{n+1-\\ell-v}\\frac{2}{2^i}K_{\\ell-1+i,v,n}.\n$$\n正长度行中若 $\\ell+v>n+1$，则路径数为零，相应求和为空和。猜想针对正长度路径的递推，包含 $n=0$ 的情形。",
+      "title": "Caldwell 等人关于作用图逐标签路径递推的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-072221-E09E-CaldwellActionGraphPathRecurrence",
+  "review_scope": {
+    "boundary_cases": "Zero-length paths are counted by the definitions but use a separate table rule in the source. The feasible outer boundary includes one term. For impossible positive-length triples the sum is empty and the count zero.",
+    "correspondence": {
+      "conclusion": "For each admissible triple, the next-stage count equals the weighted sum of old-stage counts at the same starting label. The upper endpoint is the new stage minus the length and starting label.",
+      "correspondence": "Old-tree path counts determine the growth, child list positions preserve multiplicity and the label-filtered traversal computes the table. The target quantifies the same parameters and uses the exact rational weights.",
+      "definitions": "Definition Five dot Two constructs the successive rooted trees. Definition Five dot Four counts directed paths between all vertices of the specified starting and terminal labels.",
+      "hypotheses": "Stages and labels are natural numbers. The recurrence applies when the path length is positive and that length plus the starting label does not exceed the new stage.",
+      "reviewer": "site-review-LWdrEwxU_XA4OBE_uxmfbc9aIGe2NMPMa5ZV3hQnxXA",
+      "scope": "The target is the per-label conjecture for the specific graphs in the source. The claims about the generalized action graph axioms and the following weighted sum have their own separately stated conclusions.",
+      "source_statement": "The first arXiv version of Catalan Number Sequences and Generalized Action Graphs states the per-label identity as Conjecture Five dot Five on page seventeen. The preceding page identifies its positive-length scope."
+    },
+    "dependencies": "The target uses Mathlib natural and rational arithmetic, finite sums and list recursion. The upstream old-subtree divisibility invariant accounts for exact attachment counts in the corresponding source construction.",
+    "domains": "Natural numbers include zero for stages, labels and counts. The graph encodes labeled vertices as occurrences in a finite rooted tree. Recurrence arithmetic is rational.",
+    "nonvacuity": "The first stage already gives a feasible instance from the unique root to its two new children. The paper also checks through the seventh tables and works a further individual entry.",
+    "preparer": "site-publication-d1e77a80536bb4dd27c500bf91c94582c5ed248e",
+    "reviewer": "site-review-LWdrEwxU_XA4OBE_uxmfbc9aIGe2NMPMa5ZV3hQnxXA",
+    "source_sha256": "1ebae915a6ead74a1a2efaba8b57be25a9883474a6ee8f561cda5d6bd154fc16",
+    "target_digest": "e6ef98b0931aedf2e7e76829fbbbc1d0e5a3f87cfcd7fefadc0f7c944c02e12a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Drew Caldwell",
+      "Ali Cochran",
+      "Nathan Glisson",
+      "Bryce Jennings",
+      "Katy McDicken",
+      "Luke Proctor",
+      "Sarah Klanderman",
+      "Amelia Tebbe"
+    ],
+    "locator": "First arXiv version, page seventeen, Conjecture Five dot Five. Pages fifteen and sixteen, Definitions Five dot Two and Five dot Four. The paragraph on page sixteen specifies positive path length.",
+    "path": "README.md",
+    "prior_credit": "The conjecture is due to Caldwell and coauthors. The fixed research dossier credits Shivam Patel with a MathDB discussion proof of the per-label recurrence and integrality. The saved MathDB response was HTTP 403, so the discussion text could not be verified. The fixed team module for the separate weighted total conjecture supplies an internal per-vertex recurrence and integrality invariant.",
+    "revision": "d1e77a80536bb4dd27c500bf91c94582c5ed248e",
+    "sha256": "1ebae915a6ead74a1a2efaba8b57be25a9883474a6ee8f561cda5d6bd154fc16"
+  },
+  "source_digest": "1ebae915a6ead74a1a2efaba8b57be25a9883474a6ee8f561cda5d6bd154fc16",
+  "sources": {
+    "README.md": {
+      "sha256": "1ebae915a6ead74a1a2efaba8b57be25a9883474a6ee8f561cda5d6bd154fc16"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive CaldwellPathTree where\n  | node (label : ℕ) (children : List CaldwellPathTree)\n\nnoncomputable def caldwellPaths : CaldwellPathTree → ℕ → ℕ → ℕ\n  | .node a _, 0, k => if a = k then 1 else 0\n  | .node _ cs, r + 1, k => (cs.map (fun c => caldwellPaths c r k)).sum\ntermination_by structural _ r _ => r\n\nnoncomputable def caldwellGrow (n : ℕ) (t : CaldwellPathTree) : CaldwellPathTree :=\n  CaldwellPathTree.rec (motive_1 := fun _ => CaldwellPathTree) (motive_2 := fun _ => List CaldwellPathTree)\n    (fun a cs gs => .node a (gs ++\n      List.replicate (∑ r ∈ Finset.range (n + 1), caldwellPaths (.node a cs) r n * 2 / 2 ^ r)\n        (.node (n + 1) []))) [] (fun _ _ g gs => g :: gs) t\n\nnoncomputable def caldwellGraph : ℕ → CaldwellPathTree\n  | 0 => .node 0 []\n  | n + 1 => caldwellGrow n (caldwellGraph n)\n\nnoncomputable def caldwellPathsFrom (t : CaldwellPathTree) (r v k : ℕ) : ℕ :=\n  CaldwellPathTree.rec (motive_1 := fun _ => ℕ) (motive_2 := fun _ => List ℕ)\n    (fun a cs ps => (if a = v then caldwellPaths (.node a cs) r k else 0) + ps.sum)\n    [] (fun _ _ p ps => p :: ps) t\n\nnoncomputable def caldwellK (r v n : ℕ) := caldwellPathsFrom (caldwellGraph n) r v n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n r v : ℕ, 0 < r → r + v ≤ n + 1 →\n    (caldwellK r v (n + 1) : ℚ) =\n      ∑ i ∈ Finset.range (n + 1 - r - v + 1),\n        (2 / 2 ^ i : ℚ) * (caldwellK (r - 1 + i) v n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "e6ef98b0931aedf2e7e76829fbbbc1d0e5a3f87cfcd7fefadc0f7c944c02e12a"
+  },
+  "target_id": "proposition"
+}

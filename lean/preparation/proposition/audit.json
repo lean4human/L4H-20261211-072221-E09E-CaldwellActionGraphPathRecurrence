@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero stage is a genuine one-vertex tree. The empty list records the absence of edges at that stage.",
+      "clause": "initial-tree",
+      "conclusion": "The frozen graph definition starts at precisely the source tree and applies the growth rule at each successor.",
+      "definitions": "The first constructor equation uses one node labeled zero with an empty list of children.",
+      "dependencies": "The graph recursion uses the target tree constructor and the fixed growth operation at each successor.",
+      "hypotheses": "No external graph, nonemptiness assumption or graph axiom is required in order to form the base graph.",
+      "nonvacuity": "The root constructor produces the one-vertex example used to initialize Definition Five dot Two and Figure Six.",
+      "quantifiers": "This clause fixes one base object at stage zero within a graph definition over all natural stages.",
+      "scope_and_credit": "The base clause is part of the eight paper authors’ inductive definition on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty path contributes exactly one when the two labels agree at its sole vertex. A leaf has no outgoing path of positive length.",
+      "clause": "paths-from-one-vertex",
+      "conclusion": "The counter returns the number of directed paths of the prescribed length whose ending vertex bears the prescribed label.",
+      "definitions": "For length zero the counter tests the root label. For positive length it descends through a child and sums the prescribed shorter counts.",
+      "dependencies": "Structural recursion decreases the path length by one at each descent and uses ordinary sums of child list entries.",
+      "hypotheses": "Every edge is directed from a parent to a child. The counter follows exactly these edges and evaluates the old tree when called by growth.",
+      "nonvacuity": "At the base root, the zero-length path to label zero contributes one. At a tree with multiple children, every child occurrence is counted separately.",
+      "quantifiers": "The path counter takes a specified starting subtree, a natural length and a natural terminal label. Growth supplies the old stage as the terminal label.",
+      "scope_and_credit": "Definition Five dot Two uses the single-vertex counter inside growth, and the paragraph after Figure Six explicitly uses paths of length zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At growth length zero the weight is two. At maximum growth length the term is retained. A zero count contributes no new leaf.",
+      "clause": "simultaneous-growth",
+      "conclusion": "Combining the contributions into a single replicated list adds the required number of distinct leaves of the same label while preserving old edges.",
+      "definitions": "The recursion grows the old child list and appends one list entry per fresh leaf. Each attachment count is evaluated on the old node and its old children.",
+      "dependencies": "The fixed upstream invariant Good and its good_G and good_integral proofs support exact division for the matching graph definitions. They are evidence for interpretation and the target imports Mathlib.",
+      "hypotheses": "The argument uses the fixed construction only. Its attachment quotient is integral on the old graph subtrees, as recorded by the fixed divisibility invariant.",
+      "nonvacuity": "At stage zero the old root has one matching zero-length path, so the growth rule actually appends two new leaves.",
+      "quantifiers": "At every stage each old vertex receives a separate contribution for each length from zero through the old stage, including both endpoints.",
+      "scope_and_credit": "Page fifteen, Definition Five dot Two supplies this graph construction. The graph axioms separately proposed in Conjecture Five dot Three are outside the growth clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the length is zero and the start label equals the stage, each vertex bearing that label contributes its empty path. Otherwise no empty path counts.",
+      "clause": "table-entries",
+      "conclusion": "The three arguments denote length, starting label and stage respectively, giving the paper’s complete per-label entry.",
+      "definitions": "The subtree recursion includes its own root precisely when its label matches the start label and then adds the counts rooted in every child.",
+      "dependencies": "The table definition calls the graph recursion and the one-vertex counter. The child list representation preserves the distinct vertex occurrences counted in the source.",
+      "hypotheses": "The count uses the fixed graph of the indicated stage and uses that same stage as the terminal label in the one-vertex path counter.",
+      "nonvacuity": "Definition Five dot Four and Table Four give twelve length-one paths from label two to label three at stage three, counted across separate starting occurrences.",
+      "quantifiers": "For every natural length, starting label and stage the count collects all start vertices with the chosen label in the stage graph.",
+      "scope_and_credit": "This is Definition Five dot Four on page sixteen. The source retains the start label even where the related weighted total later sums over labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At old stage zero the guard allows length one from label zero. At the feasibility boundary the sum has one term. Outside feasibility both sides vanish with the intended empty-sum convention.",
+      "clause": "positive-length-recurrence",
+      "conclusion": "The new-stage count equals the weighted old-stage counts at the same starting label and at the shorter length offset by the summation index. The range includes the last admissible offset.",
+      "definitions": "The target uses the per-label table on both sides and casts table counts to rational numbers, so that all recurrence weights are exact fractions.",
+      "dependencies": "The rational division and inclusive index bound are expressed by Mathlib operations. The old-stage label is preserved in each term and the guard makes natural subtraction exact here.",
+      "hypotheses": "The preceding source paragraph restricts this recurrence to positive lengths. Feasibility says length plus starting label is at most the new stage because each edge strictly raises the label.",
+      "nonvacuity": "The base instance is two paths from the initial root to the fresh leaves and twice the old zero-length count. The authors give a further feasible check at old stage three.",
+      "quantifiers": "The target quantifies over every natural old stage, every natural path length and every natural starting label, and asserts the equation for feasible positive lengths.",
+      "scope_and_credit": "The equality is independently stated as Conjecture Five dot Five on page seventeen. Conjecture Five dot Six and the graph axioms are separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd2eab4eedce318aec937309928abcfd0e37d89e4fac34c03a44b50827f3f2cb",
+  "repository": "lean4human/L4H-20261211-072221-E09E-CaldwellActionGraphPathRecurrence",
+  "reviewer_operation": "site-review-LWdrEwxU_XA4OBE_uxmfbc9aIGe2NMPMa5ZV3hQnxXA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement captures the entire per-label equality posed in the first arXiv version on page seventeen. Its definitions match the fixed growth and the table on pages fifteen and sixteen. The preceding positive-length rule and the increasing labels justify the Lean guard and the impossible cases outside it. The stage zero comparison and the inclusive limits are retained. The paper states the graph-axiom conjecture and the weighted total conjecture separately. Neither contributes an extra premise or a replacement conclusion to this review.",
+  "source_digest": "1ebae915a6ead74a1a2efaba8b57be25a9883474a6ee8f561cda5d6bd154fc16",
+  "target_id": "proposition"
+}
