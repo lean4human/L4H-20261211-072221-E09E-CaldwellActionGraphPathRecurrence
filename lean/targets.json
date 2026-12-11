@@ -9,5 +9,40 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-072221-E09E-CaldwellActionGraphPathRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the super Catalan action graph sequence defined below. For natural numbers $\\ell,v,n$, let $K_{\\ell,v,n}$ count the directed paths of length $\\ell$ in $G_n$ that start at any vertex labeled $v$ and end at any vertex labeled $n$.\n\nProve or disprove the following identity for every $n,\\ell,v\\in\\mathbb{N}$ with $\\ell\\ge 1$ and $\\ell+v\\le n+1$:\n$$\nK_{\\ell,v,n+1}=\\sum_{i=0}^{n+1-\\ell-v}\\frac{2}{2^i}K_{\\ell-1+i,v,n}.\n$$\nIn positive-length rows with $\\ell+v>n+1$, the path count is zero and the corresponding sum has no terms. The conjecture concerns the positive-length recurrence, including the stage $n=0$.",
+          "title": "Caldwell and coauthors’ conjecture on the per-label action graph path recurrence",
+          "value": "This independently stated conjecture determines every positive-length path table entry from the preceding table at the same starting label. It retains the distribution by starting label, which is lost in the weighted total of the separate subsequent conjecture."
+        },
+        "zh": {
+          "statement": "考虑下文定义的超卡特兰作用图序列。对自然数 $\\ell,v,n$，令 $K_{\\ell,v,n}$ 为 $G_n$ 中从任意标签为 $v$ 的顶点出发，到任意标签为 $n$ 的顶点结束，长度恰为 $\\ell$ 的有向路径数。\n\n证明或否证下述恒等式对所有满足 $\\ell\\ge 1$ 及 $\\ell+v\\le n+1$ 的 $n,\\ell,v\\in\\mathbb{N}$ 成立：\n$$\nK_{\\ell,v,n+1}=\\sum_{i=0}^{n+1-\\ell-v}\\frac{2}{2^i}K_{\\ell-1+i,v,n}.\n$$\n正长度行中若 $\\ell+v>n+1$，则路径数为零，相应求和为空和。猜想针对正长度路径的递推，包含 $n=0$ 的情形。",
+          "title": "Caldwell 等人关于作用图逐标签路径递推的猜想",
+          "value": "这一独立提出的猜想利用前一阶段路径表中相同起点标签的条目确定全部正路径长度条目，并保留起点标签的分布信息。后续另一猜想的加权总和将这些标签汇总。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Drew Caldwell",
+          "Ali Cochran",
+          "Nathan Glisson",
+          "Bryce Jennings",
+          "Katy McDicken",
+          "Luke Proctor",
+          "Sarah Klanderman",
+          "Amelia Tebbe"
+        ],
+        "locator": "First arXiv version, page seventeen, Conjecture Five dot Five. Pages fifteen and sixteen, Definitions Five dot Two and Five dot Four. The paragraph on page sixteen specifies positive path length.",
+        "path": "README.md",
+        "prior_credit": "The conjecture is due to Caldwell and coauthors. The fixed research dossier credits Shivam Patel with a MathDB discussion proof of the per-label recurrence and integrality. The saved MathDB response was HTTP 403, so the discussion text could not be verified. The fixed team module for the separate weighted total conjecture supplies an internal per-vertex recurrence and integrality invariant.",
+        "revision": "d1e77a80536bb4dd27c500bf91c94582c5ed248e",
+        "sha256": "1ebae915a6ead74a1a2efaba8b57be25a9883474a6ee8f561cda5d6bd154fc16"
+      },
+      "state": "preparing",
+      "target_digest": "e6ef98b0931aedf2e7e76829fbbbc1d0e5a3f87cfcd7fefadc0f7c944c02e12a"
+    }
+  }
 }
