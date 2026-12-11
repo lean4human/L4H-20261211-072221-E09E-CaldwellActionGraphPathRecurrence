@@ -24,6 +24,30 @@
           "value": "这一独立提出的猜想利用前一阶段路径表中相同起点标签的条目确定全部正路径长度条目，并保留起点标签的分布信息。后续另一猜想的加权总和将这些标签汇总。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero-length paths are counted by the definitions but use a separate table rule in the source. The feasible outer boundary includes one term. For impossible positive-length triples the sum is empty and the count zero.",
+        "correspondence": {
+          "conclusion": "For each admissible triple, the next-stage count equals the weighted sum of old-stage counts at the same starting label. The upper endpoint is the new stage minus the length and starting label.",
+          "correspondence": "Old-tree path counts determine the growth, child list positions preserve multiplicity and the label-filtered traversal computes the table. The target quantifies the same parameters and uses the exact rational weights.",
+          "definitions": "Definition Five dot Two constructs the successive rooted trees. Definition Five dot Four counts directed paths between all vertices of the specified starting and terminal labels.",
+          "hypotheses": "Stages and labels are natural numbers. The recurrence applies when the path length is positive and that length plus the starting label does not exceed the new stage.",
+          "reviewer": "site-review-LWdrEwxU_XA4OBE_uxmfbc9aIGe2NMPMa5ZV3hQnxXA",
+          "scope": "The target is the per-label conjecture for the specific graphs in the source. The claims about the generalized action graph axioms and the following weighted sum have their own separately stated conclusions.",
+          "source_statement": "The first arXiv version of Catalan Number Sequences and Generalized Action Graphs states the per-label identity as Conjecture Five dot Five on page seventeen. The preceding page identifies its positive-length scope."
+        },
+        "dependencies": "The target uses Mathlib natural and rational arithmetic, finite sums and list recursion. The upstream old-subtree divisibility invariant accounts for exact attachment counts in the corresponding source construction.",
+        "domains": "Natural numbers include zero for stages, labels and counts. The graph encodes labeled vertices as occurrences in a finite rooted tree. Recurrence arithmetic is rational.",
+        "evidence": {
+          "audit_sha256": "ae01d3a29097bb6a9dd960ee07705470bffcf2f8951f9a479e23a5f83df3cd9a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd2eab4eedce318aec937309928abcfd0e37d89e4fac34c03a44b50827f3f2cb"
+        },
+        "nonvacuity": "The first stage already gives a feasible instance from the unique root to its two new children. The paper also checks through the seventh tables and works a further individual entry.",
+        "preparer": "site-publication-d1e77a80536bb4dd27c500bf91c94582c5ed248e",
+        "reviewer": "site-review-LWdrEwxU_XA4OBE_uxmfbc9aIGe2NMPMa5ZV3hQnxXA",
+        "source_sha256": "1ebae915a6ead74a1a2efaba8b57be25a9883474a6ee8f561cda5d6bd154fc16",
+        "target_digest": "e6ef98b0931aedf2e7e76829fbbbc1d0e5a3f87cfcd7fefadc0f7c944c02e12a"
+      },
       "source": {
         "authors": [
           "Drew Caldwell",
@@ -41,7 +65,7 @@
         "revision": "d1e77a80536bb4dd27c500bf91c94582c5ed248e",
         "sha256": "1ebae915a6ead74a1a2efaba8b57be25a9883474a6ee8f561cda5d6bd154fc16"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6ef98b0931aedf2e7e76829fbbbc1d0e5a3f87cfcd7fefadc0f7c944c02e12a"
     }
   }
